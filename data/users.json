@@ -1,0 +1,5 @@
+[
+  {"id":"U1","email":"admin@aurelia.com","password":"admin123","name":"System Administrator","phone":"0000000000","role":"ADMIN"},
+  {"id":"U2","email":"reception@aurelia.com","password":"reception123","name":"Front Desk Receptionist","phone":"0000000001","role":"RECEPTION"},
+  {"id":"U676","email":"john.doe@gmail.com","password":"johnpassword","name":"John Doe","phone":"9876543210","role":"CUSTOMER"}
+]

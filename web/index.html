@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Luxury Resort | Elite Room Reservations</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand" onclick="navigateTo('home')">
+                <span class="brand-sub">THE</span>
+                <span class="brand-main">AURELIA</span>
+                <span class="brand-sub">LUXURY RESORT</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" onclick="navigateTo('home')"><i class="fa-solid fa-hotel"></i> Home</a>
+                <a href="#rooms" class="nav-link" onclick="navigateTo('rooms-section')"><i class="fa-solid fa-bed"></i> Suites</a>
+                <a href="#my-bookings" class="nav-link" onclick="navigateTo('portal-section')"><i class="fa-solid fa-receipt"></i> My Bookings</a>
+                <a href="#admin" class="nav-link btn-admin" onclick="navigateTo('admin-login-section')"><i class="fa-solid fa-user-tie"></i> Admin Panel</a>
+            </div>
+            <button class="mobile-toggle" onclick="toggleMobileNav()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        
+        <!-- SECTION 1: HOME PAGE & HERO -->
+        <section id="home-section" class="spa-section active-section">
+            <div class="hero-container">
+                <div class="hero-bg">
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <span class="hero-badge">Welcome to Pure Opulence</span>
+                    <h1 class="hero-title">Where Nature Meets Infinite Elegance</h1>
+                    <p class="hero-subtitle">Nestled in private cliffs overlooking the sapphire ocean. Explore handcrafted suites designed for the modern connoisseur.</p>
+                    <button class="btn btn-primary btn-large" onclick="scrollToElement('search-anchor')">
+                        Book Your Sanctuary <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Bar -->
+            <div class="features-bar">
+                <div class="feature-item">
+                    <i class="fa-solid fa-spa"></i>
+                    <h3>Private Spa</h3>
+                    <p>Therapeutic treatments</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Michelin Star</h3>
+                    <p>Exquisite fine dining</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-water"></i>
+                    <h3>Infinity Pools</h3>
+                    <p>Direct ocean vistas</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-concierge-bell"></i>
+                    <h3>24/7 Butler</h3>
+                    <p>At your beck and call</p>
+                </div>
+            </div>
+
+            <!-- SEARCH / FILTER ENGINE ANCHOR -->
+            <div id="search-anchor" class="search-panel-container">
+                <div class="search-panel glass-card">
+                    <h2 class="search-panel-title">Check Room Availability</h2>
+                    <form id="search-form" class="search-grid" onsubmit="handleSearch(event)">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-calendar-import"></i> Check-in Date</label>
+                            <input type="date" id="search-checkin" required onchange="setMinCheckOutDate()">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-calendar-export"></i> Check-out Date</label>
+                            <input type="date" id="search-checkout" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-user-group"></i> Guests</label>
+                            <input type="number" id="search-guests" min="1" max="10" value="2" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-list-check"></i> Suite Type</label>
+                            <select id="search-type">
+                                <option value="">All Suites</option>
+                                <option value="SINGLE">Single Room</option>
+                                <option value="DOUBLE">Double Room</option>
+                                <option value="DELUXE">Deluxe Room</option>
+                                <option value="SUITE">Executive Suite</option>
+                            </select>
+                        </div>
+                        <div class="search-btn-container">
+                            <button type="submit" class="btn btn-accent btn-full">
+                                <i class="fa-solid fa-magnifying-glass"></i> Search Availability
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PROMO CODES ALERT CARD -->
+            <div class="promo-banner-container">
+                <div class="promo-banner">
+                    <div class="promo-item">
+                        <span class="promo-code">WELCOME10</span>
+                        <span class="promo-desc">10% discount for new guests</span>
+                    </div>
+                    <div class="promo-item">
+                        <span class="promo-code">LONGSTAY15</span>
+                        <span class="promo-desc">15% discount for 4+ nights stay</span>
+                    </div>
+                    <div class="promo-item">
+                        <span class="promo-code">LUXURY20</span>
+                        <span class="promo-desc">20% discount on Executive Suites</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURED ROOMS GRID -->
+            <div id="rooms-section-anchor" class="rooms-gallery-section">
+                <div class="section-header">
+                    <span class="section-tag">Handcrafted Escapes</span>
+                    <h2 class="section-title">Our Luxurious Accommodations</h2>
+                    <p class="section-subtitle">Select from our signature list of rooms, loaded with amenities and customized services.</p>
+                </div>
+
+                <div id="rooms-grid" class="rooms-grid">
+                    <!-- Dynamic Loading of Room Cards -->
+                    <div class="loading-spinner">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading suites...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- SECTION 2: AUTHENTICATION (SIGN IN & REGISTER) -->
+    <section id="auth-section" class="spa-section">
+        <div class="auth-container">
+            <div class="auth-box glass-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn active-tab" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+                    <button class="auth-tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="login-form-wrapper">
+                    <div class="login-header">
+                        <i class="fa-solid fa-hotel"></i>
+                        <h2>Welcome back to Aurelia</h2>
+                        <p>Sign in to manage your reservations or view administrative portals.</p>
+                    </div>
+                    <form id="login-form" onsubmit="handleUserLogin(event)">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-envelope"></i> Email Address / Username</label>
+                            <input type="text" id="login-username" required placeholder="e.g. guest@domain.com or admin">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-lock"></i> Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••">
+                        </div>
+                        <div id="auth-login-error" class="form-error hidden">
+                            <i class="fa-solid fa-circle-exclamation"></i> Invalid credentials.
+                        </div>
+                        <button type="submit" class="btn btn-accent btn-full btn-large">
+                            Sign In <i class="fa-solid fa-right-to-bracket"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div id="signup-form-wrapper" class="hidden">
+                    <div class="login-header">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <h2>Register a Guest Account</h2>
+                        <p>Create an account to quickly search and book room packages and manage your history.</p>
+                    </div>
+                    <form id="signup-form" onsubmit="handleUserSignup(event)">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-user"></i> Full Name</label>
+                            <input type="text" id="signup-name" required placeholder="e.g. John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                            <input type="email" id="signup-email" required placeholder="e.g. john@domain.com">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="signup-phone" required placeholder="e.g. +1 234 567 8900">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-lock"></i> Password</label>
+                            <input type="password" id="signup-password" required placeholder="Minimum 6 characters">
+                        </div>
+                        <div id="auth-signup-error" class="form-error hidden">
+                            <i class="fa-solid fa-circle-exclamation"></i> Sign up failed.
+                        </div>
+                        <div id="auth-signup-success" class="form-success-box hidden">
+                            <i class="fa-solid fa-circle-check"></i> Account created! Please log in.
+                        </div>
+                        <button type="submit" class="btn btn-accent btn-full btn-large">
+                            Register Account <i class="fa-solid fa-check"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2B: CUSTOMER DASHBOARD -->
+    <section id="customer-dashboard-section" class="spa-section">
+        <div class="portal-container">
+            <div class="dashboard-header">
+                <div>
+                    <h2 id="customer-welcome">Welcome back, Guest</h2>
+                    <p>Search suite packages, secure custom dates, or view reservation logs.</p>
+                </div>
+                <button class="btn btn-secondary" onclick="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+
+            <div class="portal-grid">
+                <!-- Profile Card & Quick Search -->
+                <div class="glass-card portal-search">
+                    <h3>Your Profile</h3>
+                    <div class="profile-details-box" style="margin-top: 14px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px;">
+                        <p style="font-size:13px; color:var(--text-secondary);"><i class="fa-solid fa-envelope"></i> <span id="cust-profile-email">-</span></p>
+                        <p style="font-size:13px; color:var(--text-secondary);"><i class="fa-solid fa-phone"></i> <span id="cust-profile-phone">-</span></p>
+                    </div>
+                    <hr class="divider">
+                    <h3 style="margin-top:10px;">Quick Booking Search</h3>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Need to book another stay? Head to the Suites section to search available rooms.</p>
+                    <button class="btn btn-accent btn-full" onclick="navigateTo('rooms-section')">
+                        Book New Suite <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Booking Log list -->
+                <div class="glass-card portal-results">
+                    <h3>Your Reservations</h3>
+                    <hr class="divider">
+                    <div id="customer-bookings-list" class="customer-bookings-stack">
+                        <!-- Dynamic render of customer bookings -->
+                        <div class="loading-spinner">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Retrieving bookings...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2C: RECEPTION DASHBOARD -->
+    <section id="reception-dashboard-section" class="spa-section">
+        <div class="admin-dashboard-container">
+            <div class="dashboard-header">
+                <div>
+                    <h2>Reception Desk Console</h2>
+                    <p>Verify check-in lists, process departures, and inspect suite occupancy logs.</p>
+                </div>
+                <button class="btn btn-secondary" onclick="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+
+            <!-- Stats Deck for reception -->
+            <div class="stats-deck">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="color:var(--success); background-color:var(--success-bg);"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Occupied Rooms Today</span>
+                        <span class="stat-val" id="reception-stat-occupied">0</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="color:var(--gold); background-color:rgba(217, 119, 6, 0.08);"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Pending Arrivals Today</span>
+                        <span class="stat-val" id="reception-stat-arrivals">0</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon" style="color:var(--danger); background-color:var(--danger-bg);"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Pending Departures Today</span>
+                        <span class="stat-val" id="reception-stat-departures">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Menu for Reception Desk -->
+            <div class="dashboard-tabs">
+                <button class="tab-btn active-tab" onclick="switchReceptionTab('reception-bookings-tab')"><i class="fa-solid fa-list-ul"></i> Active Guest Logs</button>
+                <button class="tab-btn" onclick="switchReceptionTab('reception-rooms-tab')"><i class="fa-solid fa-border-all"></i> Suite Occupancy Board</button>
+            </div>
+
+            <!-- TAB 1: ACTIVE GUEST LOGS -->
+            <div id="reception-bookings-tab" class="dashboard-tab-content active-content">
+                <div class="table-container glass-card">
+                    <div class="table-actions">
+                        <h3>Front Desk Reservations Log</h3>
+                        <div class="table-search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="reception-booking-search" placeholder="Search by Guest, Room, Email..." oninput="filterReceptionTable()">
+                        </div>
+                    </div>
+                    <table class="data-table" id="reception-bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Guest Detail</th>
+                                <th>Room</th>
+                                <th>Duration</th>
+                                <th>Price Total</th>
+                                <th>Stay Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic Render -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: SUITE OCCUPANCY BOARD -->
+            <div id="reception-rooms-tab" class="dashboard-tab-content">
+                <div class="glass-card" style="padding: 30px;">
+                    <h3 style="margin-bottom: 20px;">Room Clean & Housekeeping Status Grid</h3>
+                    <div class="reception-rooms-grid" id="reception-rooms-grid">
+                        <!-- Dynamic render of room tiles -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- SECTION 4: ADMIN PANEL DASHBOARD -->
+        <section id="admin-dashboard-section" class="spa-section">
+            <div class="admin-dashboard-container">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Aurelia Management Console</h2>
+                        <p>Real-time occupancy analytics, suite registries, and guest logs.</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="handleAdminLogout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+
+                <!-- Stats Deck -->
+                <div class="stats-deck">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-dollar-to-slot"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Revenue</span>
+                            <span class="stat-val" id="admin-stat-revenue">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon"><i class="fa-solid fa-percent"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Occupancy Rate</span>
+                            <span class="stat-val" id="admin-stat-occupancy">0%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Active Bookings</span>
+                            <span class="stat-val" id="admin-stat-bookings">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon"><i class="fa-solid fa-hotel"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Rooms</span>
+                            <span class="stat-val" id="admin-stat-rooms">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Menu -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active-tab" onclick="switchDashboardTab('reservations-tab')"><i class="fa-solid fa-list-ul"></i> Reservations List</button>
+                    <button class="tab-btn" onclick="switchDashboardTab('rooms-tab')"><i class="fa-solid fa-bed"></i> Suites Directory</button>
+                    <button class="tab-btn" onclick="switchDashboardTab('analytics-tab')"><i class="fa-solid fa-chart-line"></i> Analytics Charts</button>
+                </div>
+
+                <!-- TAB 1: RESERVATIONS LIST -->
+                <div id="reservations-tab" class="dashboard-tab-content active-content">
+                    <div class="table-container glass-card">
+                        <div class="table-actions">
+                            <h3>Guest Bookings Log</h3>
+                            <div class="table-search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="booking-search-input" placeholder="Search by Guest, Room or Email..." oninput="filterBookingsTable()">
+                            </div>
+                        </div>
+                        <table class="data-table" id="bookings-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Detail</th>
+                                    <th>Room</th>
+                                    <th>Duration</th>
+                                    <th>Invoice Total</th>
+                                    <th>Refund Status</th>
+                                    <th>Reservation Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic Render -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ROOMS DIRECTORY -->
+                <div id="rooms-tab" class="dashboard-tab-content">
+                    <div class="table-container glass-card">
+                        <div class="table-actions">
+                            <h3>Registered Suites</h3>
+                            <button class="btn btn-accent" onclick="openRoomEditorModal(null)">
+                                <i class="fa-solid fa-plus"></i> Add New Suite
+                            </button>
+                        </div>
+                        <table class="data-table" id="rooms-table">
+                            <thead>
+                                <tr>
+                                    <th>Room ID</th>
+                                    <th>Number</th>
+                                    <th>Suite Type</th>
+                                    <th>Base Price</th>
+                                    <th>Max Guests</th>
+                                    <th>Amenities</th>
+                                    <th>Service Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic Render -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 3: ANALYTICS CHARTS -->
+                <div id="analytics-tab" class="dashboard-tab-content">
+                    <div class="charts-grid">
+                        <div class="glass-card chart-card">
+                            <h3>Revenue & Capacity by Suite Type</h3>
+                            <div class="canvas-container">
+                                <canvas id="chart-room-type"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-card chart-card">
+                            <h3>Active Reservation Occupancy Status</h3>
+                            <div class="canvas-container">
+                                <canvas id="chart-occupancy"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL 1: SUITE DETAIL & LIVE CHECKOUT CALCULATOR -->
+    <div id="room-detail-modal" class="modal-overlay hidden">
+        <div class="modal-box glass-card xl-modal">
+            <button class="modal-close" onclick="closeRoomDetailModal()">&times;</button>
+            <div class="modal-detail-grid">
+                <!-- Room Details View -->
+                <div class="modal-detail-info">
+                    <div class="detail-gallery" id="modal-room-gallery">
+                        <!-- Stylized gradient representation of Room -->
+                    </div>
+                    <div class="detail-text">
+                        <span class="room-tag" id="modal-room-type">Deluxe Room</span>
+                        <h2 id="modal-room-title">Ocean Vista Suite (101)</h2>
+                        <p id="modal-room-desc" class="room-desc">Beautifully detailed suite with spectacular garden views, loaded with premium coffee appliances and ergonomic desk setup.</p>
+                        
+                        <h3>Room Specifications</h3>
+                        <ul class="room-specs">
+                            <li><i class="fa-solid fa-user-check"></i> Maximum Capacity: <strong id="modal-room-capacity">2 Guests</strong></li>
+                            <li><i class="fa-solid fa-dollar-sign"></i> Base Price per Night: <strong id="modal-room-price">$120.00</strong></li>
+                        </ul>
+
+                        <h3>Amenities Included</h3>
+                        <div class="amenities-flex" id="modal-room-amenities">
+                            <!-- Badges -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reservation Checkout Builder -->
+                <div class="modal-booking-panel">
+                    <h3>Configure Your Booking</h3>
+                    <form id="checkout-calculator-form" onsubmit="handleFinalCheckout(event)">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-calendar-days"></i> Dates of Stay</label>
+                            <div class="date-inline">
+                                <input type="date" id="book-checkin" required onchange="updateLivePriceBreakdown(); setCheckoutMinLimit();">
+                                <input type="date" id="book-checkout" required onchange="updateLivePriceBreakdown()">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-users"></i> Guests Count</label>
+                            <input type="number" id="book-guests" min="1" max="10" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-ticket"></i> Promotional Code</label>
+                            <div class="promo-input-box">
+                                <input type="text" id="book-promocode" placeholder="WELCOME10, LONGSTAY15, etc.">
+                                <button type="button" class="btn btn-secondary btn-small" onclick="updateLivePriceBreakdown()">Apply</button>
+                            </div>
+                        </div>
+
+                        <!-- Live Price Invoice Preview Box -->
+                        <div class="live-invoice glass-card">
+                            <h4>Estimated Invoice</h4>
+                            <hr class="divider">
+                            <div class="invoice-row">
+                                <span>Base Nightly Rate:</span>
+                                <span id="inv-base-rate">$0.00</span>
+                            </div>
+                            <div class="invoice-row">
+                                <span>Stay Duration:</span>
+                                <span id="inv-nights">0 Nights</span>
+                            </div>
+                            <div class="invoice-row hidden-row" id="inv-weekend-row">
+                                <span>Weekend Premium (+15%):</span>
+                                <span class="premium-text" id="inv-weekend-charge">+$0.00</span>
+                            </div>
+                            <div class="invoice-row hidden-row" id="inv-peak-row">
+                                <span>Peak Season Premium (+20%):</span>
+                                <span class="premium-text" id="inv-peak-charge">+$0.00</span>
+                            </div>
+                            <div class="invoice-row hidden-row" id="inv-discount-row">
+                                <span>Promo Discount:</span>
+                                <span class="discount-text" id="inv-discount">-$0.00</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="invoice-row total-row">
+                                <span>Total Estimate:</span>
+                                <span id="inv-total-price">$0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Guest Personal Details -->
+                        <div class="guest-details-form">
+                            <h4>Guest Contact Profile</h4>
+                            <div class="input-group">
+                                <input type="text" id="book-name" placeholder="Full Name" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" id="book-email" placeholder="Email Address" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" id="book-phone" placeholder="Phone Number" required>
+                            </div>
+                            <div class="input-group">
+                                <textarea id="book-requests" placeholder="Special requests (dietary needs, pillow options, extra bed, airport transfer...)" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <div id="checkout-error" class="form-error hidden">
+                            <i class="fa-solid fa-circle-exclamation"></i> Error goes here.
+                        </div>
+
+                        <button type="submit" class="btn btn-accent btn-full btn-large">
+                            Confirm Secure Booking <i class="fa-solid fa-shield-check"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: BOOKING CONFIRMATION INVOICE -->
+    <div id="invoice-modal" class="modal-overlay hidden">
+        <div class="modal-box glass-card invoice-modal-box">
+            <button class="modal-close" onclick="closeInvoiceModal()">&times;</button>
+            <div class="invoice-printable" id="printable-invoice-content">
+                <div class="invoice-banner">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h2>Reservation Confirmed</h2>
+                    <p>Thank you for choosing Aurelia. Your stay details are logged.</p>
+                </div>
+                
+                <div class="invoice-header-meta">
+                    <div>
+                        <h3>Booking Receipt</h3>
+                        <p class="invoice-id-display">ID: <strong id="inv-display-id">BK-948123</strong></p>
+                        <p>Date Generated: <span id="inv-display-created">2026-07-11</span></p>
+                    </div>
+                    <div class="invoice-resort-contact">
+                        <strong>Aurelia Luxury Resort</strong>
+                        <p>7 Coastline Drive, Cliffside</p>
+                        <p>reservations@aurelia.com</p>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="invoice-details-grid">
+                    <div>
+                        <h4>Registered Guest</h4>
+                        <p id="inv-display-name">Johnathan Doe</p>
+                        <p id="inv-display-email">john@domain.com</p>
+                        <p id="inv-display-phone">+1 (555) 019-2834</p>
+                    </div>
+                    <div>
+                        <h4>Sanctuary Suite Details</h4>
+                        <p id="inv-display-room">Room 301 - Deluxe Room (Ocean Vista)</p>
+                        <p>Check-in: <strong id="inv-display-checkin">2026-08-01</strong></p>
+                        <p>Check-out: <strong id="inv-display-checkout">2026-08-05</strong></p>
+                        <p>Guests: <strong id="inv-display-guests">2 Guests</strong></p>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="invoice-billing-table">
+                    <h4>Fare Breakdown</h4>
+                    <div class="invoice-bill-item">
+                        <span>Base Suite Rate:</span>
+                        <span id="inv-bill-base">$120.00 / night</span>
+                    </div>
+                    <div class="invoice-bill-item">
+                        <span>Duration of Stay:</span>
+                        <span id="inv-bill-nights">4 Nights</span>
+                    </div>
+                    <div class="invoice-bill-item hidden-row" id="inv-bill-weekend-row">
+                        <span>Weekend Premium Surcharges:</span>
+                        <span id="inv-bill-weekend">+$0.00</span>
+                    </div>
+                    <div class="invoice-bill-item hidden-row" id="inv-bill-peak-row">
+                        <span>Peak Season Surcharges:</span>
+                        <span id="inv-bill-peak">+$0.00</span>
+                    </div>
+                    <div class="invoice-bill-item hidden-row" id="inv-bill-discount-row">
+                        <span>Promo Code Reductions:</span>
+                        <span id="inv-bill-discount">-$0.00</span>
+                    </div>
+                    <hr class="divider">
+                    <div class="invoice-bill-item final-total-row">
+                        <span>Total Invoice Paid:</span>
+                        <span id="inv-bill-total">$480.00</span>
+                    </div>
+                </div>
+
+                <div class="invoice-special-requests-block" id="inv-display-req-box">
+                    <strong>Special Requests Logged:</strong>
+                    <p id="inv-display-requests">None</p>
+                </div>
+
+                <div class="invoice-footer-message">
+                    <p>Show this confirmation at the check-in desk upon arrival.</p>
+                    <p class="fine-print">Cancellation policies apply. Retrieve booking on the portal using your email and ID to cancel or request refund adjustments.</p>
+                </div>
+            </div>
+            <div class="modal-footer-actions">
+                <button class="btn btn-secondary" onclick="printInvoice()"><i class="fa-solid fa-print"></i> Print Receipt</button>
+                <button class="btn btn-accent" onclick="closeInvoiceModal()"><i class="fa-solid fa-circle-check"></i> Finish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ROOM EDITOR (ADMIN ONLY) -->
+    <div id="room-editor-modal" class="modal-overlay hidden">
+        <div class="modal-box glass-card">
+            <button class="modal-close" onclick="closeRoomEditorModal()">&times;</button>
+            <h3 id="room-editor-title">Register New Suite</h3>
+            <form id="room-editor-form" onsubmit="handleSaveRoom(event)">
+                <input type="hidden" id="edit-room-id">
+                
+                <div class="input-group">
+                    <label>Room Number</label>
+                    <input type="text" id="edit-room-number" required placeholder="e.g. 104">
+                </div>
+                
+                <div class="input-group">
+                    <label>Suite Type</label>
+                    <select id="edit-room-type" required onchange="prefillRoomEditorDefaults()">
+                        <option value="SINGLE">Single Room</option>
+                        <option value="DOUBLE">Double Room</option>
+                        <option value="DELUXE">Deluxe Room</option>
+                        <option value="SUITE">Executive Suite</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Base Price per Night ($)</label>
+                    <input type="number" id="edit-room-price" min="1" step="0.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Max Guest Capacity</label>
+                    <input type="number" id="edit-room-capacity" min="1" max="10" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="edit-room-description" rows="3" required placeholder="Write description..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Amenities (Comma-separated)</label>
+                    <input type="text" id="edit-room-amenities" placeholder="e.g. Wi-Fi, AC, TV, Bathtub, Kitchenette">
+                </div>
+
+                <div class="input-group">
+                    <label>Visual Gradient Class (e.g. room-single-1, room-suite-2)</label>
+                    <input type="text" id="edit-room-image" placeholder="Leave empty for type default">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="edit-room-outofservice">
+                    <label for="edit-room-outofservice">Mark Out of Service (Maintenance)</label>
+                </div>
+
+                <div id="room-editor-error" class="form-error hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i> Error description...
+                </div>
+
+                <button type="submit" class="btn btn-accent btn-full btn-large">
+                    Save Suite Configuration <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Aurelia Luxury Resort. Crafted for premium experiences. Powered by Core Java 8 backend.</p>
+    </footer>
+
+    <!-- JS Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

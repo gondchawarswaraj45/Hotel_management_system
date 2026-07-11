@@ -1,0 +1,4 @@
+[
+  {"id":"BK-366431","roomId":"R1","guestName":"John Doe","guestEmail":"john@doe.com","guestPhone":"1112223333","checkIn":"2026-08-01","checkOut":"2026-08-05","totalAmount":358.55999999999995,"status":"CANCELLED","createdAt":"2026-07-11T23:04:09.946","specialRequests":"Ground floor","refundAmount":358.55999999999995},
+  {"id":"BK-392002","roomId":"R1","guestName":"John Doe","guestEmail":"john.doe@gmail.com","guestPhone":"9876543210","checkIn":"2026-08-10","checkOut":"2026-08-12","totalAmount":172.8,"status":"COMPLETED","createdAt":"2026-07-12T00:06:47.895","specialRequests":"Feather pillows please","refundAmount":0.0}
+]
