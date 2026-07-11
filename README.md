@@ -49,6 +49,7 @@ Hotel_management_system/
 │   └── users.json        # User accounts and credentials
 ├── src/                  # Java Backend Source
 │   ├── Main.java         # Server entry point and routing config
+│   ├── VerifyApis.java   # End-to-end API verification suite
 │   ├── handlers/         # HTTP handlers for API and static files
 │   │   ├── ApiHandler.java
 │   │   ├── AuthHandler.java
@@ -99,3 +100,21 @@ To test the system immediately, you can log in using the following accounts:
 | **Admin** | `admin` | `admin123` | Complete stats, system configuration, booking overview |
 | **Receptionist** | `reception` | `reception123` | Check-in, Check-out, Full Bookings list |
 | **Customer** | *(Register yours)* | *(Create password)* | Browse, search, make bookings, view own receipts |
+
+---
+
+## 🧪 Running Integration Tests
+
+To run the automated end-to-end API verification suite, first compile the code by running the server or via standard javac, then execute:
+
+```powershell
+java -cp bin VerifyApis
+```
+
+This class tests:
+1. Customer registration.
+2. Login and token retrieval.
+3. Access rights for Customer, Reception, and Admin roles.
+4. Booking creation with verification.
+5. Filtered customer lists vs unfiltered receptionist overview.
+6. Room check-in and check-out workflows.
