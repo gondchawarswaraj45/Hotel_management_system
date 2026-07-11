@@ -37,9 +37,6 @@ An elegant, fully-featured hotel management and room reservation system designed
 - **Icons**: FontAwesome 6 vector icons.
 - **Routing**: Client-side Single Page Application (SPA) router implemented in vanilla JavaScript.
 
-### Verification
-- **Automated Testing**: Python script (`verify_apis.py`) using `urllib` to execute the full customer/staff workflow programmatically.
-
 ---
 
 ## 📁 Repository Structure
@@ -64,8 +61,7 @@ Hotel_management_system/
 │   ├── css/              # Premium Vanilla CSS styles
 │   ├── js/               # Core routing, rendering & API logic
 │   └── index.html        # Main landing page
-├── run.ps1               # Automated compilation and execution script
-└── verify_apis.py        # End-to-end API verification suite
+└── run.ps1               # Automated compilation and execution script
 ```
 
 ---
@@ -75,7 +71,6 @@ Hotel_management_system/
 ### Prerequisites
 - **Java Development Kit (JDK) 8 or higher**
 - **PowerShell** (Windows)
-- **Python 3.x** (for running API validation tests)
 
 ### 1. Build and Run the Server
 Simply run the compilation and startup script in PowerShell:
@@ -104,19 +99,3 @@ To test the system immediately, you can log in using the following accounts:
 | **Admin** | `admin` | `admin123` | Complete stats, system configuration, booking overview |
 | **Receptionist** | `reception` | `reception123` | Check-in, Check-out, Full Bookings list |
 | **Customer** | *(Register yours)* | *(Create password)* | Browse, search, make bookings, view own receipts |
-
----
-
-## 🧪 Running Automated Tests
-
-To ensure the API endpoints are functioning perfectly, run the automated integration tests:
-```bash
-python verify_apis.py
-```
-This script tests:
-1. Customer registration.
-2. Login and JWT-like token generation.
-3. Access levels for Customer, Reception, and Admin roles.
-4. Booking creation with valid details.
-5. Filtered vs unfiltered booking visibility.
-6. Room check-in and check-out workflows.
