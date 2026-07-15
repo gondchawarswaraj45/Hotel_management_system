@@ -114,7 +114,7 @@ public class BookingService {
     public synchronized boolean isRoomAvailable(String roomId, LocalDate checkIn, LocalDate checkOut) {
         for (Booking b : bookings) {
             if (b.getRoomId().equals(roomId) && 
-                (b.getStatus() == BookingStatus.CONFIRMED || b.getStatus() == BookingStatus.COMPLETED)) {
+                (b.getStatus() == BookingStatus.CONFIRMED || b.getStatus() == BookingStatus.CHECKED_IN)) {
                 
                 // Overlap condition: (StartA < EndB) and (EndA > StartB)
                 if (checkIn.isBefore(b.getCheckOut()) && checkOut.isAfter(b.getCheckIn())) {
