@@ -3,6 +3,46 @@ let roomsList = [];
 let bookingsList = [];
 let selectedRoom = null;
 
+// Premium Custom Alert Override
+window.alert = function(message) {
+    const overlay = document.createElement('div');
+    overlay.className = 'custom-alert-overlay';
+    overlay.innerHTML = `
+        <div class="custom-alert-box glass-card">
+            <div class="custom-alert-header">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <h3>Aurelia Luxury Resort</h3>
+            </div>
+            <div class="custom-alert-body">
+                <p>${message}</p>
+            </div>
+            <div class="custom-alert-actions">
+                <button class="btn btn-accent btn-small" id="custom-alert-ok-btn">OK</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+    
+    setTimeout(() => overlay.classList.add('active'), 10);
+
+    const closeAlert = () => {
+        overlay.classList.remove('active');
+        setTimeout(() => {
+            overlay.remove();
+            const openModals = document.querySelectorAll('.modal-overlay:not(.hidden), .custom-alert-overlay');
+            if (openModals.length === 0) {
+                document.body.style.overflow = 'auto';
+            }
+        }, 300);
+    };
+
+    overlay.querySelector('#custom-alert-ok-btn').onclick = closeAlert;
+    overlay.onclick = (e) => {
+        if (e.target === overlay) closeAlert();
+    };
+};
+
 // Session management
 let sessionToken = localStorage.getItem('aurelia_session_token') || null;
 let sessionRole = localStorage.getItem('aurelia_session_role') || null;
@@ -91,6 +131,16 @@ function highlightNavLink(sectionId) {
 
 // SPA Page Navigation
 function navigateTo(sectionId) {
+    if (sectionId === 'home') {
+        sectionId = 'home-section';
+    }
+    if (sectionId === 'portal-section') {
+        sectionId = 'customer-dashboard-section';
+    }
+    if (sectionId === 'admin-login-section') {
+        sectionId = 'auth-section';
+    }
+
     // Hide mobile navigation link block if active
     const nav = document.querySelector('.nav-links');
     if (nav) nav.classList.remove('mobile-active');
@@ -347,6 +397,12 @@ function renderRooms(rooms, isSearch = false, searchParams = null) {
 // SUITE DETAIL MODAL & CHECKOUT HANDLERS
 // ----------------------------------------------------
 function openRoomDetailModal(roomId, searchParams = null) {
+    if (!sessionToken) {
+        alert("Please sign in or create an account to book a suite at Aurelia.");
+        navigateTo('auth-section');
+        return;
+    }
+
     const room = roomsList.find(r => r.id === roomId);
     if (!room) return;
     selectedRoom = room;
@@ -406,6 +462,18 @@ function openRoomDetailModal(roomId, searchParams = null) {
         guestsInput.value = 1;
     }
     setCheckoutMinLimit();
+
+    // Pre-populate details from session if customer
+    if (sessionRole === 'CUSTOMER') {
+        document.getElementById('book-name').value = sessionName || '';
+        document.getElementById('book-email').value = sessionEmail || '';
+        const sessionPhone = localStorage.getItem('aurelia_session_phone') || '';
+        document.getElementById('book-phone').value = sessionPhone || '';
+    } else {
+        document.getElementById('book-name').value = '';
+        document.getElementById('book-email').value = '';
+        document.getElementById('book-phone').value = '';
+    }
 
     // Trigger price preview calculation
     updateLivePriceBreakdown();

@@ -37,6 +37,11 @@ html {
 
 body {
     background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at center, rgba(217, 119, 6, 0.05) 0%, transparent 80%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M 0 20 Q 20 10 40 20 T 80 20 M 0 40 Q 20 30 40 40 T 80 40 M 0 60 Q 20 50 40 60 T 80 60' fill='none' stroke='%23d97706' stroke-opacity='0.04' stroke-width='1'/%3E%3Cpath d='M 20 0 Q 10 20 20 40 T 20 80 M 40 0 Q 30 20 40 40 T 40 80 M 60 0 Q 50 20 60 40 T 60 80' fill='none' stroke='%23ffffff' stroke-opacity='0.03' stroke-width='1'/%3E%3Cpath d='M 0 30 Q 20 40 40 30 T 80 30 M 0 50 Q 20 60 40 50 T 80 50 M 0 70 Q 20 80 40 70 T 80 70' fill='none' stroke='%23d97706' stroke-opacity='0.03' stroke-width='0.8'/%3E%3Cpath d='M 30 0 Q 40 20 30 40 T 30 80 M 50 0 Q 60 20 50 40 T 50 80 M 70 0 Q 80 20 70 40 T 70 80' fill='none' stroke='%23ffffff' stroke-opacity='0.02' stroke-width='0.8'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    background-size: auto, 80px 80px;
     color: var(--text-primary);
     font-family: var(--font-sans);
     line-height: 1.6;
@@ -78,17 +83,18 @@ a {
 
 /* Glassmorphism Cards */
 .glass-card {
-    background: var(--bg-card);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border-color);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 50%, rgba(11, 15, 25, 0.6) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     transition: var(--transition);
 }
 
 .glass-card:hover {
-    border-color: rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(11, 15, 25, 0.5) 100%);
+    border-color: rgba(255, 255, 255, 0.2);
+    border-top-color: rgba(255, 255, 255, 0.38);
 }
 
 /* Premium Buttons */
@@ -251,10 +257,9 @@ a {
     left: 0;
     width: 100%;
     height: 70px;
-    background: rgba(11, 15, 25, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(to bottom, rgba(11, 15, 25, 0.95) 0%, rgba(11, 15, 25, 0.85) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     z-index: 1000;
     transition: var(--transition);
 }
@@ -378,7 +383,7 @@ a {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(to right, #0b0f19, #1e293b);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(11, 15, 25, 0.15) 50%, rgba(11, 15, 25, 0.45) 100%);
     z-index: -1;
 }
 
@@ -386,7 +391,7 @@ a {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at center, rgba(217, 119, 6, 0.08) 0%, rgba(11, 15, 25, 0.95) 100%);
+    background: radial-gradient(circle at center, rgba(217, 119, 6, 0.08) 0%, rgba(11, 15, 25, 0.4) 100%);
 }
 
 .hero-content {
@@ -442,14 +447,19 @@ a {
 }
 
 .feature-item {
-    background-color: #0f172a;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 50%, rgba(15, 23, 42, 0.75) 100%);
     padding: 30px;
     text-align: center;
     transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .feature-item:hover {
-    background-color: #1e293b;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(15, 23, 42, 0.65) 100%);
+    border-color: rgba(217, 119, 6, 0.25);
+    border-top-color: rgba(217, 119, 6, 0.45);
 }
 
 .feature-item i {
@@ -624,13 +634,13 @@ a {
     position: absolute;
     bottom: 16px;
     right: 16px;
-    background-color: rgba(11, 15, 25, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border-color);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(11, 15, 25, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     padding: 6px 14px;
     border-radius: 30px;
     font-size: 14px;
     font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .room-price-tag span {
@@ -1167,9 +1177,7 @@ a {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(11, 15, 25, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(6, 8, 14, 0.88);
     z-index: 2000;
     display: flex;
     align-items: center;
@@ -1602,39 +1610,47 @@ a {
 
 /* Print Overrides */
 @media print {
-    body * {
-        visibility: hidden;
-    }
-    .modal-overlay, 
-    #invoice-modal, 
-    #invoice-modal *, 
-    #printable-invoice-content, 
-    #printable-invoice-content * {
-        visibility: visible;
+    body > *:not(#invoice-modal) {
+        display: none !important;
     }
     #invoice-modal {
+        display: block !important;
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
-        background: none;
-        padding: 0;
+        height: auto;
+        min-height: auto;
+        background: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
     }
-    .modal-box {
-        max-height: none;
-        box-shadow: none;
-        border: none;
-        background: none;
-        padding: 0;
+    #invoice-modal .modal-box {
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
-    .modal-close, 
-    .modal-footer-actions {
+    #invoice-modal .modal-close, 
+    #invoice-modal .modal-footer-actions {
         display: none !important;
     }
     .invoice-printable {
-        box-shadow: none;
-        padding: 0;
-        border: none;
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+    .invoice-printable .divider {
+        background: #e2e8f0 !important;
     }
 }
 
@@ -1855,4 +1871,81 @@ a {
     background-color: var(--danger-bg);
     color: #f87171;
     border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Custom Alert Dialog */
+.custom-alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(6, 8, 14, 0.75);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-alert-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.custom-alert-box {
+    max-width: 400px;
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 50%, rgba(11, 15, 25, 0.9) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+    border-radius: 12px;
+}
+
+.custom-alert-overlay.active .custom-alert-box {
+    transform: translateY(0);
+}
+
+.custom-alert-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.custom-alert-header i {
+    font-size: 36px;
+    color: var(--gold-light);
+}
+
+.custom-alert-header h3 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+}
+
+.custom-alert-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.custom-alert-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.custom-alert-actions button {
+    min-width: 100px;
 }
